@@ -1,0 +1,763 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mr. Rocha’s English Class: Reading Practice Test 5</title>
+    <!-- Tailwind CSS for modern, responsive styling -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Chart.js for graphical results -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        display: ['Space Grotesk', 'sans-serif'],
+                    },
+                    colors: {
+                        brand: {
+                            50: '#f0f9ff',
+                            100: '#e0f2fe',
+                            500: '#0ea5e9',
+                            600: '#0284c7',
+                            900: '#0c4a6e',
+                        },
+                        accent: {
+                            400: '#818cf8',
+                            500: '#6366f1',
+                            600: '#4f46e5',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            background-color: #f8fafc;
+            color: #0f172a;
+        }
+        .glass-panel {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(226, 232, 240, 0.8);
+            box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.05), 0 8px 10px -6px rgba(0, 0, 0, 0.01);
+        }
+        .passage-box {
+            background-color: #f1f5f9;
+            border-left: 4px solid #0ea5e9;
+            padding: 1.5rem;
+            border-radius: 0 0.5rem 0.5rem 0;
+            font-size: 1.05rem;
+            line-height: 1.8;
+            color: #334155;
+            max-height: 400px;
+            overflow-y: auto;
+        }
+        .line-num {
+            float: left;
+            width: 2.5rem;
+            text-align: right;
+            margin-right: 1rem;
+            color: #94a3b8;
+            font-family: monospace;
+            font-size: 0.85rem;
+            user-select: none;
+        }
+        .question-block {
+            transition: all 0.3s ease;
+        }
+        .question-block:hover {
+            background-color: #f8fafc;
+        }
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #f1f5f9; 
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #cbd5e1; 
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #94a3b8; 
+        }
+        .correct-answer {
+            color: #16a34a;
+            font-weight: 600;
+            background-color: #dcfce7;
+            padding: 0.25rem 0.5rem;
+            border-radius: 0.25rem;
+        }
+        .incorrect-answer {
+            color: #dc2626;
+            text-decoration: line-through;
+            background-color: #fee2e2;
+            padding: 0.25rem 0.5rem;
+            border-radius: 0.25rem;
+        }
+    </style>
+</head>
+<body class="antialiased min-h-screen flex flex-col">
+
+    <!-- Top Navigation & Progress -->
+    <div class="sticky top-0 z-50 bg-white border-b border-gray-200 shadow-sm pt-4 pb-4">
+        <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+            <h1 class="text-2xl md:text-3xl font-display font-bold text-brand-900 tracking-tight text-center mb-4">
+                Mr. Rocha’s English Class: Reading Practice Test 5
+            </h1>
+            
+            <!-- Progress Bar -->
+            <div id="progress-container" class="hidden">
+                <div class="flex justify-between text-xs font-medium text-gray-500 mb-1">
+                    <span id="progress-text">Activity 1 of 5</span>
+                    <span id="progress-percent">20%</span>
+                </div>
+                <div class="w-full bg-gray-200 rounded-full h-2.5">
+                    <div id="progress-bar" class="bg-gradient-to-r from-brand-500 to-accent-500 h-2.5 rounded-full transition-all duration-500" style="width: 20%"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main Content Area -->
+    <main class="flex-grow w-full max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+        
+        <!-- INTRO SCREEN -->
+        <section id="intro-screen" class="glass-panel p-8 rounded-2xl">
+            <div class="max-w-md mx-auto text-center space-y-6">
+                <div class="inline-flex items-center justify-center w-16 h-16 rounded-full bg-brand-100 text-brand-600 mb-4">
+                    <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"></path></svg>
+                </div>
+                <h2 class="text-xl font-semibold text-gray-800">Student Registration</h2>
+                <p class="text-sm text-gray-500">Please enter your details to begin the practice test.</p>
+                
+                <div class="space-y-4 text-left">
+                    <div>
+                        <label for="student-name" class="block text-sm font-medium text-gray-700">Full Name</label>
+                        <input type="text" id="student-name" placeholder="Type your name here..." class="mt-1 block w-full px-4 py-3 border border-gray-300 rounded-lg shadow-sm focus:outline-none focus:ring-2 focus:ring-brand-500 focus:border-brand-500 transition-colors">
+                    </div>
+                    <div>
+                        <label for="test-date" class="block text-sm font-medium text-gray-700">Date</label>
+                        <input type="date" id="test-date" class="mt-1 block w-full px-4 py-3 border border-gray-300 rounded-lg shadow-sm focus:outline-none focus:ring-2 focus:ring-brand-500 focus:border-brand-500 transition-colors">
+                    </div>
+                </div>
+
+                <button onclick="startTest()" class="w-full flex justify-center py-3 px-4 border border-transparent rounded-lg shadow-sm text-md font-medium text-white bg-brand-600 hover:bg-brand-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-brand-500 transition-all transform hover:scale-[1.02]">
+                    Begin Test
+                </button>
+            </div>
+        </section>
+
+        <!-- ACTIVITY CONTAINER (Injected via JS) -->
+        <section id="activity-container" class="hidden space-y-8">
+            <!-- Header (Timer & Title) -->
+            <div class="flex flex-col md:flex-row justify-between items-center bg-white p-4 rounded-xl shadow-sm border border-gray-100">
+                <h2 id="activity-title" class="text-2xl font-display font-bold text-gray-800 mb-4 md:mb-0">Activity 1: Text 1</h2>
+                
+                <div id="timer-container" class="hidden flex items-center space-x-4">
+                    <button id="start-timer-btn" onclick="startTimer()" class="px-4 py-2 bg-accent-600 text-white rounded-lg shadow hover:bg-accent-700 font-medium transition-colors text-sm">
+                        Start 55:00 Timer
+                    </button>
+                    <div id="timer-display" class="text-2xl font-mono font-bold text-gray-700 bg-gray-100 px-4 py-2 rounded-lg hidden">
+                        55:00
+                    </div>
+                </div>
+            </div>
+
+            <!-- Passage -->
+            <div class="glass-panel rounded-2xl overflow-hidden shadow-sm">
+                <div class="bg-gray-50 px-6 py-3 border-b border-gray-200">
+                    <h3 class="font-semibold text-gray-700 flex items-center gap-2">
+                        <svg class="w-5 h-5 text-brand-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"></path></svg>
+                        Reading Passage
+                    </h3>
+                </div>
+                <div id="passage-content" class="passage-box">
+                    <!-- Passage content injected here -->
+                </div>
+            </div>
+
+            <!-- Questions -->
+            <div class="glass-panel rounded-2xl p-6 sm:p-8">
+                <h3 class="text-xl font-semibold mb-6 text-brand-900 border-b pb-2">Questions</h3>
+                <div id="questions-content" class="space-y-8">
+                    <!-- Questions injected here -->
+                </div>
+            </div>
+
+            <!-- Navigation Controls -->
+            <div class="flex flex-col sm:flex-row justify-between items-center gap-4 bg-white p-4 rounded-xl shadow-sm border border-gray-100 mt-8">
+                <button id="btn-prev" onclick="navigate(-1)" class="w-full sm:w-auto px-6 py-3 border border-gray-300 rounded-lg text-gray-700 hover:bg-gray-50 font-medium transition-colors hidden">
+                    &larr; Previous Activity
+                </button>
+                
+                <button id="btn-check" onclick="checkCurrentActivity()" class="w-full sm:w-auto px-8 py-3 bg-brand-100 text-brand-700 rounded-lg shadow hover:bg-brand-200 font-bold transition-colors">
+                    Check Answers
+                </button>
+                
+                <button id="btn-next" onclick="navigate(1)" class="w-full sm:w-auto px-6 py-3 bg-gray-800 text-white rounded-lg shadow hover:bg-gray-900 font-medium transition-colors">
+                    Next Activity &rarr;
+                </button>
+
+                <button id="btn-submit" onclick="submitTest()" class="w-full sm:w-auto px-8 py-3 bg-green-600 text-white rounded-lg shadow hover:bg-green-700 font-bold transition-colors hidden">
+                    Submit Test &rarr;
+                </button>
+            </div>
+        </section>
+
+        <!-- RESULTS SCREEN -->
+        <section id="results-screen" class="hidden space-y-8">
+            <div class="glass-panel rounded-2xl p-8 text-center bg-gradient-to-br from-white to-brand-50">
+                <h2 class="text-3xl font-display font-bold text-gray-900 mb-2">Test Results</h2>
+                <p class="text-lg text-gray-600 mb-6">Student: <span id="res-name" class="font-semibold text-brand-700"></span> | Date: <span id="res-date" class="font-semibold text-brand-700"></span></p>
+                
+                <!-- REQUIRED IMAGE -->
+                <div class="max-w-2xl mx-auto mb-8">
+                    <img src="image1.jpg" onerror="this.src='https://via.placeholder.com/800x400/0ea5e9/ffffff?text=Results+Image+(image1.jpg+not+found)'; this.onerror=null;" alt="Test Results Cover" class="w-full h-auto rounded-xl shadow-lg border-4 border-white object-cover">
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8">
+                    <div class="bg-white p-6 rounded-xl shadow border border-gray-100">
+                        <p class="text-sm text-gray-500 font-medium uppercase tracking-wide">Total Score</p>
+                        <p class="text-4xl font-bold text-brand-600 mt-2"><span id="res-score">0</span> / 50</p>
+                    </div>
+                    <div class="bg-white p-6 rounded-xl shadow border border-gray-100">
+                        <p class="text-sm text-gray-500 font-medium uppercase tracking-wide">Percentage</p>
+                        <p class="text-4xl font-bold text-accent-600 mt-2"><span id="res-percent">0</span>%</p>
+                    </div>
+                    <div class="bg-white p-6 rounded-xl shadow border border-gray-100">
+                        <p class="text-sm text-gray-500 font-medium uppercase tracking-wide">Performance Grade</p>
+                        <p id="res-grade" class="text-4xl font-bold text-gray-800 mt-2">A</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+                <!-- Charts Section -->
+                <div class="glass-panel rounded-2xl p-6">
+                    <h3 class="text-xl font-semibold mb-4 text-gray-800">Performance by Activity</h3>
+                    <div class="relative h-64 w-full">
+                        <canvas id="resultsChart"></canvas>
+                    </div>
+                </div>
+
+                <!-- Activity Breakdown -->
+                <div class="glass-panel rounded-2xl p-6">
+                    <h3 class="text-xl font-semibold mb-4 text-gray-800">Detailed Breakdown</h3>
+                    <div id="breakdown-list" class="space-y-4">
+                        <!-- Breakdown items injected here -->
+                    </div>
+                </div>
+            </div>
+
+            <!-- Recommendations -->
+            <div class="glass-panel rounded-2xl p-8 bg-gradient-to-r from-indigo-50 to-blue-50 border-l-4 border-indigo-500">
+                <div class="flex items-center gap-3 mb-6">
+                    <svg class="w-8 h-8 text-indigo-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"></path></svg>
+                    <h3 class="text-2xl font-bold text-gray-900">8 Specific Recommendations</h3>
+                </div>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4" id="recommendations-list">
+                    <!-- Recommendations injected here -->
+                </div>
+            </div>
+
+            <div class="text-center pb-8">
+                 <button onclick="location.reload()" class="px-8 py-3 bg-gray-800 text-white rounded-lg shadow hover:bg-gray-900 font-medium transition-colors">
+                    Start Over / Retake
+                </button>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Raw Data Storage -->
+    <script>
+        function showMessage(msg) {
+            const modal = document.createElement('div');
+            modal.className = 'fixed inset-0 flex items-center justify-center z-[100] bg-black bg-opacity-50 transition-opacity backdrop-blur-sm';
+            modal.innerHTML = `
+                <div class="bg-white p-6 rounded-2xl shadow-2xl max-w-sm w-full mx-4 text-center border border-gray-100 transform scale-100 transition-transform">
+                    <div class="w-16 h-16 mx-auto bg-brand-50 rounded-full flex items-center justify-center mb-4 border border-brand-100">
+                        <svg class="w-8 h-8 text-brand-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+                    </div>
+                    <p class="text-lg text-gray-800 font-medium mb-6">${msg}</p>
+                    <button onclick="this.parentElement.parentElement.remove()" class="w-full py-3 px-4 bg-brand-600 text-white font-bold rounded-xl hover:bg-brand-700 transition-colors shadow-sm">OK, Got It</button>
+                </div>
+            `;
+            document.body.appendChild(modal);
+        }
+
+        // Test Data Structure
+        const activitiesData = [
+            {
+                title: "Activity 1: Text 1",
+                questionsRange: "1–11",
+                hasTimer: true,
+                passage: `
+For centuries, the origin of Earth’s moon was a subject of intense scientific debate. Various theories were proposed, including the capture hypothesis, which suggested that the moon was a wandering body snared by Earth’s gravity, and the fission hypothesis, which argued that the moon spun off from a rapidly rotating young Earth. However, the currently prevailing scientific
+<div class="clear-both"><span class="line-num">(5)</span> consensus favors the Giant Impact Hypothesis.</div>
+<div class="clear-both mt-4">According to this theory, approximately 4.5 billion years ago, a Mars-sized celestial body named Theia collided with the early Earth. The sheer force of this cataclysmic impact ejected massive amounts of debris into Earth’s orbit. Over time, this ring of molten rock and</div>
+<div class="clear-both"><span class="line-num">(10)</span> dust began to coalesce and cool, eventually forming the moon.</div>
+<div class="clear-both mt-4">The Apollo moon landings provided crucial evidence supporting this hypothesis. Lunar rock samples returned to Earth revealed a striking isotopic similarity between the Earth and the moon, particularly in their oxygen isotopes. If the moon had formed elsewhere in the solar system, its isotopic composition would likely be vastly different. However, the</div>
+<div class="clear-both"><span class="line-num">(15)</span> lunar samples also showed a severe depletion of volatile elements—substances like water and zinc that evaporate easily. The intense heat generated by a massive collision perfectly explains the absence of these volatile compounds.</div>
+<div class="clear-both mt-4">Furthermore, the mechanics of the Earth-moon system, including its high angular momentum, align perfectly with the mathematics of a glancing blow from a massive object. While some</div>
+<div class="clear-both"><span class="line-num">(20)</span> anomalies remain, the Giant Impact Hypothesis stands as the most robust explanation for our lunar companion.</div>`,
+                questions: [
+                    { id: 1, text: "With which of the following is the passage primarily concerned?", options: { A: "The history of the Apollo missions", B: "The isotopic composition of Earth", C: "The prevailing theory of how the moon formed", D: "The mathematical physics of angular momentum" }, answer: "C" },
+                    { id: 2, text: "The word \"snared\" in line 3 is closest in meaning to", options: { A: "created", B: "caught", C: "destroyed", D: "pushed" }, answer: "B" },
+                    { id: 3, text: "The word \"prevailing\" in line 4 is closest in meaning to", options: { A: "dominant", B: "controversial", C: "fading", D: "ancient" }, answer: "A" },
+                    { id: 4, text: "According to the Giant Impact Hypothesis, what is Theia?", options: { A: "A type of oxygen isotope", B: "A Mars-sized body that struck Earth", C: "The ring of debris that orbited Earth", D: "A rapidly rotating young star" }, answer: "B" },
+                    { id: 5, text: "The word \"coalesce\" in line 10 is closest in meaning to", options: { A: "evaporate", B: "combine together", C: "ignite", D: "spin rapidly" }, answer: "B" },
+                    { id: 6, text: "Why is the isotopic similarity between Earth and the moon significant?", options: { A: "It suggests the moon formed far away from Earth.", B: "It proves that the moon has water.", C: "It strongly implies they share a common origin material.", D: "It shows that Theia was made of ice." }, answer: "C" },
+                    { id: 7, text: "What does the passage say about volatile elements?", options: { A: "They are abundant on the moon.", B: "They are substances that evaporate easily.", C: "They were brought to Earth by the Apollo missions.", D: "They were the main component of Theia." }, answer: "B" },
+                    { id: 8, text: "Why does the moon lack volatile elements?", options: { A: "They were vaporized by the heat of the impact.", B: "The Earth's gravity pulled them all away.", C: "Theia absorbed them before the collision.", D: "They froze solid in the cold of space." }, answer: "A" },
+                    { id: 9, text: "Which theory proposed that the moon broke off from a fast-spinning Earth?", options: { A: "The capture hypothesis", B: "The fission hypothesis", C: "The Giant Impact Hypothesis", D: "The isotopic hypothesis" }, answer: "B" },
+                    { id: 10, text: "The word \"anomalies\" in line 20 is closest in meaning to", options: { A: "irregularities", B: "agreements", C: "rocks", D: "planets" }, answer: "A" },
+                    { id: 11, text: "Based on the passage, the Giant Impact Hypothesis is considered", options: { A: "entirely flawless with no remaining questions.", B: "the best current explanation despite some minor unresolved issues.", C: "a largely discredited theory from the past.", D: "a theory that only explains the moon's angular momentum." }, answer: "B" }
+                ]
+            },
+            {
+                title: "Activity 2: Text 2",
+                questionsRange: "12–23",
+                hasTimer: false,
+                passage: `
+In 1862, amidst the turmoil of the American Civil War, President Abraham Lincoln signed the Pacific Railway Act, initiating one of the greatest engineering feats of the 19th century: the construction of the First Transcontinental Railroad. The project was divided between two companies: the Union Pacific, building westward from Omaha, Nebraska, and the Central
+<div class="clear-both"><span class="line-num">(5)</span> Pacific, building eastward from Sacramento, California.</div>
+<div class="clear-both mt-4">The physical challenges were staggering. The Central Pacific had to bore through the solid granite of the Sierra Nevada mountains. Without modern machinery, workers relied on black powder and newly invented nitroglycerin to blast tunnels. Progress was agonizingly slow, sometimes measured in inches per day. The Union Pacific faced different but equally daunting</div>
+<div class="clear-both"><span class="line-num">(10)</span> obstacles, including bridging wide rivers and surviving the harsh winters of the Great Plains.</div>
+<div class="clear-both mt-4">Labor shortages plagued both companies. The Central Pacific ultimately hired thousands of Chinese immigrants, whose relentless work ethic and ingenuity became the backbone of the western construction. Despite facing severe discrimination, lower pay than their white counterparts, and incredibly dangerous working conditions, they successfully pushed the</div>
+<div class="clear-both"><span class="line-num">(15)</span> railroad through the treacherous mountains. On the Union Pacific side, the workforce primarily consisted of Irish immigrants and Civil War veterans.</div>
+<div class="clear-both mt-4">On May 10, 1869, the two rail lines finally met at Promontory Summit, Utah. The ceremonial driving of the "Golden Spike" marked the completion of the railroad. The impact was immediate and profound. A journey across the continent, which previously took months by</div>
+<div class="clear-both"><span class="line-num">(20)</span> wagon and was fraught with peril, could now be completed in a relatively comfortable week. This revolutionized commerce, accelerated western expansion, and fundamentally altered the American landscape forever.</div>`,
+                questions: [
+                    { id: 12, text: "What is the primary focus of the passage?", options: { A: "The life of President Abraham Lincoln", B: "The invention of nitroglycerin", C: "The construction and impact of the Transcontinental Railroad", D: "The history of the Sierra Nevada mountains" }, answer: "C" },
+                    { id: 13, text: "The word \"initiating\" in line 2 is closest in meaning to", options: { A: "delaying", B: "starting", C: "finishing", D: "funding" }, answer: "B" },
+                    { id: 14, text: "Where did the Central Pacific company begin its construction?", options: { A: "Omaha, Nebraska", B: "Promontory Summit, Utah", C: "Sacramento, California", D: "Washington, D.C." }, answer: "C" },
+                    { id: 15, text: "What major physical obstacle did the Central Pacific face?", options: { A: "Bridging wide rivers", B: "Boring through solid granite", C: "Surviving the Great Plains winters", D: "Finding clean water" }, answer: "B" },
+                    { id: 16, text: "The phrase \"fraught with peril\" in line 20 is closest in meaning to", options: { A: "full of danger", B: "surprisingly fast", C: "highly expensive", D: "very relaxing" }, answer: "A" },
+                    { id: 17, text: "According to the passage, who made up the majority of the Union Pacific workforce?", options: { A: "Chinese immigrants", B: "Politicians and engineers", C: "Irish immigrants and Civil War veterans", D: "Native Americans" }, answer: "C" },
+                    { id: 18, text: "How did the Chinese immigrants contribute to the Central Pacific?", options: { A: "They provided financial backing.", B: "Their work ethic and ingenuity were crucial to building through the mountains.", C: "They supplied the black powder and nitroglycerin.", D: "They designed the Golden Spike." }, answer: "B" },
+                    { id: 19, text: "The passage notes that Chinese immigrants faced all of the following EXCEPT", options: { A: "Severe discrimination", B: "Dangerous working conditions", C: "Lower pay than white workers", D: "Deportation after the railroad was finished" }, answer: "D" },
+                    { id: 20, text: "The word \"ceremonial\" in line 18 implies that the driving of the Golden Spike was", options: { A: "a secret event", B: "a symbolic and formal celebration", C: "a difficult physical task", D: "a daily occurrence" }, answer: "B" },
+                    { id: 21, text: "How did the completion of the railroad change travel time across the continent?", options: { A: "It reduced it from months to a week.", B: "It reduced it from a year to a month.", C: "It increased travel time due to train schedules.", D: "It had no significant effect on travel time." }, answer: "A" },
+                    { id: 22, text: "Which of the following was an immediate impact of the railroad's completion?", options: { A: "The start of the Civil War", B: "The invention of wagons", C: "The acceleration of western expansion", D: "The discovery of gold in California" }, answer: "C" },
+                    { id: 23, text: "The tone of the passage can best be described as", options: { A: "critical and cynical", B: "humorous and lighthearted", C: "informative and historical", D: "argumentative and biased" }, answer: "C" }
+                ]
+            },
+            {
+                title: "Activity 3: Text 3",
+                questionsRange: "24–32",
+                hasTimer: false,
+                passage: `
+In ecology, a keystone species is an organism that has a disproportionately large effect on its natural environment relative to its abundance. The concept was introduced in 1969 by zoologist Robert T. Paine, who studied starfish in tide pools. He discovered that removing the starfish caused the local ecosystem to collapse, as the mussels they preyed upon rapidly
+<div class="clear-both"><span class="line-num">(5)</span> multiplied and crowded out other species.</div>
+<div class="clear-both mt-4">Perhaps the most famous modern example of a keystone species is the gray wolf in Yellowstone National Park. By the 1920s, wolves had been eradicated from the park due to aggressive predator control programs. The absence of this apex predator triggered a trophic cascade. Without wolves to keep them in check, the elk population exploded. The vast herds of elk</div>
+<div class="clear-both"><span class="line-num">(10)</span> overgrazed the landscape, devastating populations of willow, aspen, and cottonwood trees along the riverbanks.</div>
+<div class="clear-both mt-4">This deforestation had severe secondary effects. Beavers, which rely on willow for food and dam construction, nearly disappeared. Without beaver dams, stream flows became faster and more erratic, increasing erosion and disrupting habitats for fish and amphibians. In 1995, biologists</div>
+<div class="clear-both"><span class="line-num">(15)</span> reintroduced a small number of wolves to Yellowstone. The results were dramatic. The wolves reduced the elk numbers and altered their behavior, forcing them to avoid vulnerable valleys. The vegetation quickly recovered, which in turn brought back the beavers, songbirds, and diverse aquatic life, demonstrating the profound interconnectedness of ecosystems.</div>`,
+                questions: [
+                    { id: 24, text: "What is the author's main purpose in this passage?", options: { A: "To argue against the reintroduction of wolves", B: "To describe the history of Yellowstone National Park", C: "To explain the concept of a keystone species using examples", D: "To compare starfish with gray wolves" }, answer: "C" },
+                    { id: 25, text: "The word \"disproportionately\" in line 2 is closest in meaning to", options: { A: "unequally and significantly", B: "barely noticeable", C: "perfectly balanced", D: "negatively" }, answer: "A" },
+                    { id: 26, text: "What happened when Robert T. Paine removed starfish from the tide pools?", options: { A: "The tide pools dried up.", B: "The mussels took over and crowded out other species.", C: "Other predators replaced the starfish.", D: "The ecosystem flourished." }, answer: "B" },
+                    { id: 27, text: "Why were wolves eradicated from Yellowstone by the 1920s?", options: { A: "Due to a lack of elk to hunt.", B: "Because of a natural disease.", C: "Due to aggressive predator control programs.", D: "Because they migrated to Canada." }, answer: "C" },
+                    { id: 28, text: "What does the phrase \"trophic cascade\" in line 8 refer to?", options: { A: "A type of waterfall in Yellowstone", B: "A chain reaction of ecological effects triggered by adding or removing a predator", C: "The migration pattern of elk", D: "The process of a forest growing back" }, answer: "B" },
+                    { id: 29, text: "How did the overpopulation of elk affect the environment?", options: { A: "They chased away the beavers.", B: "They devastated tree populations along the riverbanks.", C: "They caused the rivers to flood.", D: "They attracted more tourists." }, answer: "B" },
+                    { id: 30, text: "The word \"erratic\" in line 14 is closest in meaning to", options: { A: "unpredictable", B: "slow", C: "clean", D: "deep" }, answer: "A" },
+                    { id: 31, text: "How did the reintroduction of wolves help the beaver population?", options: { A: "The wolves protected the beavers from other predators.", B: "The wolves built dams for the beavers.", C: "The wolves brought back willow trees by controlling the elk.", D: "The wolves and beavers hunt together." }, answer: "C" },
+                    { id: 32, text: "What broader ecological lesson is demonstrated by the Yellowstone wolf reintroduction?", options: { A: "Predators are too dangerous to keep in national parks.", B: "Ecosystems are profoundly interconnected.", C: "Elk are the true keystone species of North America.", D: "Deforestation cannot be reversed." }, answer: "B" }
+                ]
+            },
+            {
+                title: "Activity 4: Text 4",
+                questionsRange: "33–42",
+                hasTimer: false,
+                passage: `
+The Italian Renaissance, a period of fervent cultural, artistic, and intellectual rebirth, originated in the city-state of Florence during the 14th century. Unlike the feudal societies of northern Europe, Florence was a bustling republic driven by commerce and banking. This economic prosperity generated a wealthy merchant class, most notably the Medici family, who became
+<div class="clear-both"><span class="line-num">(5)</span> enthusiastic patrons of the arts.</div>
+<div class="clear-both mt-4">This influx of wealth allowed artists, architects, and scholars to dedicate themselves fully to their crafts, no longer strictly bound to the church for commissions. A defining characteristic of the Renaissance was humanism, an intellectual movement that revived the study of classical Greek and Roman literature and philosophy. Humanists shifted the focus away from the medieval</div>
+<div class="clear-both"><span class="line-num">(10)</span> emphasis on the afterlife, instead celebrating human potential, reason, and empirical observation.</div>
+<div class="clear-both mt-4">In art, this shift was revolutionary. Painters like Masaccio pioneered the use of linear perspective, creating a striking illusion of three-dimensional space on a flat surface. Sculptors such as Donatello studied human anatomy rigorously, producing statues that possessed</div>
+<div class="clear-both"><span class="line-num">(15)</span> unprecedented realism and emotional depth. Florence's architectural landscape was also transformed, culminating in Filippo Brunelleschi's masterpiece, the magnificent dome of the Florence Cathedral. This engineering marvel, built without traditional scaffolding, symbolized the ingenuity and soaring ambition of the era, marking a definitive break from Gothic traditions.</div>`,
+                questions: [
+                    { id: 33, text: "The passage mainly discusses", options: { A: "the banking system of the Medici family.", B: "the origins and artistic characteristics of the Renaissance in Florence.", C: "a comparison of Florence to northern Europe.", D: "the engineering techniques used to build domes." }, answer: "B" },
+                    { id: 34, text: "The word \"fervent\" in line 1 is closest in meaning to", options: { A: "passionate and intense", B: "slow and steady", C: "religious", D: "accidental" }, answer: "A" },
+                    { id: 35, text: "How did Florence differ from northern Europe during the 14th century?", options: { A: "Florence was heavily feudal.", B: "Florence was a republic driven by commerce and banking.", C: "Florence had no interest in art.", D: "Florence was controlled entirely by the church." }, answer: "B" },
+                    { id: 36, text: "Who were the primary patrons of the arts in Florence?", options: { A: "The feudal lords", B: "The wealthy merchant class, like the Medici", C: "The military generals", D: "The peasantry" }, answer: "B" },
+                    { id: 37, text: "The word \"patrons\" in line 5 refers to people who", options: { A: "paint pictures", B: "build cathedrals", C: "financially support artists", D: "write philosophy" }, answer: "C" },
+                    { id: 38, text: "What was a core focus of humanism?", options: { A: "Preparing strictly for the afterlife", B: "Celebrating human potential and classical literature", C: "Rejecting all forms of art", D: "Developing new banking methods" }, answer: "B" },
+                    { id: 39, text: "What artistic technique did Masaccio pioneer?", options: { A: "Fresco painting", B: "Linear perspective", C: "Oil on canvas", D: "Gothic architecture" }, answer: "B" },
+                    { id: 40, text: "The word \"unprecedented\" in line 15 is closest in meaning to", options: { A: "never done or known before", B: "unpopular", C: "poorly executed", D: "copied from others" }, answer: "A" },
+                    { id: 41, text: "Why was Brunelleschi's dome considered an engineering marvel?", options: { A: "It was built entirely of wood.", B: "It was the first church built in Florence.", C: "It was constructed without traditional scaffolding.", D: "It was designed by the Medici." }, answer: "C" },
+                    { id: 42, text: "According to the passage, the dome of the Florence Cathedral symbolized", options: { A: "the return to Gothic traditions.", B: "the power of the military.", C: "the ingenuity and ambition of the Renaissance.", D: "the financial ruin of the city." }, answer: "C" }
+                ]
+            },
+            {
+                title: "Activity 5: Text 5",
+                questionsRange: "43–50",
+                hasTimer: false,
+                passage: `
+In the 1950s, psychologist Solomon Asch conducted a series of groundbreaking experiments designed to investigate the extent to which social pressure from a majority group could affect a person to conform. At the time, prevailing psychological theories suggested that humans were largely rational beings who would trust their own senses over the opinions of a crowd. Asch's
+<div class="clear-both"><span class="line-num">(5)</span> findings challenged this assumption fundamentally.</div>
+<div class="clear-both mt-4">In the standard setup, a naive participant was placed in a room with several other individuals, who were actually "confederates"—actors secretly instructed by the researcher. The group was shown a card with a standard reference line, alongside another card with three comparison lines of varying lengths. They were asked to state aloud which comparison line matched the standard</div>
+<div class="clear-both"><span class="line-num">(10)</span> line. The task was intentionally simple; the correct answer was obvious.</div>
+<div class="clear-both mt-4">During the initial trials, the confederates gave the correct answers, and the participant naturally agreed. However, in subsequent critical trials, the confederates unanimously provided a clearly incorrect answer. Asch observed how the genuine participant would respond. Astonishingly, about 75 percent of the participants conformed to the incorrect majority at least once, and</div>
+<div class="clear-both"><span class="line-num">(15)</span> overall, participants agreed with the wrong answer in approximately one-third of the critical trials. When interviewed later, many participants admitted they knew the group was wrong but conformed to avoid the discomfort of standing out or risking ridicule, highlighting the powerful, often subconscious, drive for social conformity.</div>`,
+                questions: [
+                    { id: 43, text: "What was the main purpose of Solomon Asch's experiments?", options: { A: "To test participants' eyesight", B: "To see how fast people could solve puzzles", C: "To investigate the effects of social pressure on conformity", D: "To prove that humans are entirely rational" }, answer: "C" },
+                    { id: 44, text: "Before Asch's experiment, what did prevailing psychological theories suggest?", options: { A: "That people would easily blindly follow the crowd.", B: "That humans would trust their own senses over the crowd.", C: "That confederates could ruin psychological studies.", D: "That visual tests are unreliable." }, answer: "B" },
+                    { id: 45, text: "The word \"confederates\" in line 7 refers to", options: { A: "the naive participants", B: "soldiers from the 1860s", C: "actors secretly working for the researcher", D: "the scientists recording data" }, answer: "C" },
+                    { id: 46, text: "How difficult was the line-matching task?", options: { A: "Intentionally simple", B: "Highly complex", C: "Mathematically impossible", D: "It depended on the lighting" }, answer: "A" },
+                    { id: 47, text: "What did the confederates do during the \"critical trials\"?", options: { A: "They left the room.", B: "They unanimously gave the wrong answer.", C: "They argued with the researcher.", D: "They gave the correct answer." }, answer: "B" },
+                    { id: 48, text: "What percentage of participants conformed to the wrong answer at least once?", options: { A: "10 percent", B: "33 percent", C: "75 percent", D: "100 percent" }, answer: "C" },
+                    { id: 49, text: "The word \"unanimously\" in line 13 is closest in meaning to", options: { A: "aggressively", B: "in complete agreement", C: "quietly", D: "partially" }, answer: "B" },
+                    { id: 50, text: "According to later interviews, why did many participants conform?", options: { A: "They genuinely believed their eyesight was failing.", B: "They misunderstood the instructions.", C: "They wanted to avoid the discomfort of standing out.", D: "They were paid to give the wrong answer." }, answer: "C" }
+                ]
+            }
+        ];
+
+        // State variables
+        let currentActivityIndex = -1; // -1 means intro
+        let studentName = "";
+        let testDate = "";
+        let activityScores = [0, 0, 0, 0, 0];
+        let checkedActivities = [false, false, false, false, false];
+        let userAnswers = {}; 
+        let timerInterval;
+
+        // Render specific activity
+        function renderActivity(index) {
+            const data = activitiesData[index];
+            document.getElementById('activity-title').innerText = data.title;
+            document.getElementById('passage-content').innerHTML = data.passage;
+            
+            // Timer logic
+            const timerContainer = document.getElementById('timer-container');
+            const startBtn = document.getElementById('start-timer-btn');
+            const display = document.getElementById('timer-display');
+            
+            if(data.hasTimer) {
+                timerContainer.classList.remove('hidden');
+                clearInterval(timerInterval); // Reset if exists
+                startBtn.classList.remove('hidden');
+                display.classList.add('hidden');
+                display.innerText = "55:00";
+            } else {
+                timerContainer.classList.add('hidden');
+            }
+
+            // Render Questions
+            const qContainer = document.getElementById('questions-content');
+            qContainer.innerHTML = '';
+            
+            data.questions.forEach((q) => {
+                let html = `
+                <div class="question-block p-4 border border-gray-200 rounded-xl" id="q-block-${q.id}">
+                    <p class="font-medium text-gray-800 mb-3"><span class="text-brand-600 font-bold mr-2">${q.id}.</span> ${q.text}</p>
+                    <div class="space-y-2 pl-6">
+                `;
+                
+                const isChecked = checkedActivities[index];
+                const selectedOpt = userAnswers[q.id];
+
+                for (const [key, value] of Object.entries(q.options)) {
+                    // Check if we need to show feedback (only if checked)
+                    let labelClass = "text-gray-700 cursor-pointer w-full inline-block";
+                    let checkedAttr = (selectedOpt === key) ? "checked" : "";
+                    let disabledAttr = isChecked ? "disabled" : "";
+
+                    if (isChecked) {
+                        if (key === q.answer) {
+                            labelClass += " correct-answer"; // Always highlight correct
+                        } else if (selectedOpt === key && key !== q.answer) {
+                            labelClass += " incorrect-answer"; // Highlight user's wrong choice
+                        }
+                        labelClass = labelClass.replace("cursor-pointer", "cursor-not-allowed");
+                    }
+
+                    html += `
+                        <label class="flex items-start gap-3 p-2 rounded hover:bg-gray-50 transition-colors ${isChecked ? 'hover:bg-transparent' : ''}">
+                            <input type="radio" name="q${q.id}" value="${key}" ${checkedAttr} ${disabledAttr} class="mt-1 h-4 w-4 text-brand-600 focus:ring-brand-500 border-gray-300">
+                            <span class="flex-1 ${labelClass}"><strong>(${key})</strong> ${value}</span>
+                        </label>
+                    `;
+                }
+                
+                html += `</div></div>`;
+                qContainer.innerHTML += html;
+            });
+
+            // Handle Buttons
+            document.getElementById('btn-prev').classList.toggle('hidden', index === 0);
+            
+            if (index === activitiesData.length - 1) {
+                document.getElementById('btn-next').classList.add('hidden');
+                document.getElementById('btn-submit').classList.remove('hidden');
+            } else {
+                document.getElementById('btn-next').classList.remove('hidden');
+                document.getElementById('btn-submit').classList.add('hidden');
+            }
+
+            // Hide/Show check button based on state
+            const checkBtn = document.getElementById('btn-check');
+            if(checkedActivities[index]) {
+                checkBtn.innerText = "Answers Checked ✓";
+                checkBtn.disabled = true;
+                checkBtn.classList.add('opacity-50', 'cursor-not-allowed');
+            } else {
+                checkBtn.innerText = "Check Answers";
+                checkBtn.disabled = false;
+                checkBtn.classList.remove('opacity-50', 'cursor-not-allowed');
+            }
+
+            updateProgress(index);
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function startTest() {
+            const nameInput = document.getElementById('student-name').value.trim();
+            const dateInput = document.getElementById('test-date').value;
+
+            if (!nameInput || !dateInput) {
+                showMessage("Please enter your name and select a date before starting.");
+                return;
+            }
+
+            studentName = nameInput;
+            testDate = dateInput;
+
+            document.getElementById('intro-screen').classList.add('hidden');
+            document.getElementById('activity-container').classList.remove('hidden');
+            document.getElementById('progress-container').classList.remove('hidden');
+            
+            currentActivityIndex = 0;
+            renderActivity(currentActivityIndex);
+        }
+
+        function navigate(dir) {
+            // Save current answers before moving
+            saveCurrentAnswers();
+
+            currentActivityIndex += dir;
+            renderActivity(currentActivityIndex);
+        }
+
+        function saveCurrentAnswers() {
+            if (currentActivityIndex < 0) return;
+            const data = activitiesData[currentActivityIndex];
+            data.questions.forEach(q => {
+                const selected = document.querySelector(`input[name="q${q.id}"]:checked`);
+                if (selected) {
+                    userAnswers[q.id] = selected.value;
+                }
+            });
+        }
+
+        function checkCurrentActivity() {
+            saveCurrentAnswers();
+            checkedActivities[currentActivityIndex] = true;
+            
+            // Calculate Score for this activity
+            const data = activitiesData[currentActivityIndex];
+            let score = 0;
+            data.questions.forEach(q => {
+                if (userAnswers[q.id] === q.answer) {
+                    score++;
+                }
+            });
+            activityScores[currentActivityIndex] = score;
+
+            // Re-render to show correct/incorrect
+            renderActivity(currentActivityIndex);
+        }
+
+        function updateProgress(index) {
+            const pct = Math.round(((index + 1) / activitiesData.length) * 100);
+            document.getElementById('progress-text').innerText = `Activity ${index + 1} of ${activitiesData.length}`;
+            document.getElementById('progress-percent').innerText = `${pct}%`;
+            document.getElementById('progress-bar').style.width = `${pct}%`;
+        }
+
+        // Timer Function
+        function startTimer() {
+            document.getElementById('start-timer-btn').classList.add('hidden');
+            const display = document.getElementById('timer-display');
+            display.classList.remove('hidden');
+            
+            let time = 55 * 60; // 55 minutes
+            
+            timerInterval = setInterval(() => {
+                const minutes = Math.floor(time / 60);
+                let seconds = time % 60;
+                seconds = seconds < 10 ? '0' + seconds : seconds;
+                
+                display.innerText = `${minutes}:${seconds}`;
+                
+                if (time <= 0) {
+                    clearInterval(timerInterval);
+                    display.innerText = "00:00";
+                    display.classList.add('text-red-600');
+                    showMessage("Time is up for Activity 1!");
+                }
+                time--;
+            }, 1000);
+        }
+
+        // Generate dynamic recommendations based on total score percentage
+        function getRecommendations(percentage) {
+            const baseRecs = [
+                "1. Vocabulary in Context: Continue reading complex texts and guessing unknown words based on surrounding context rather than immediately using a dictionary.",
+                "2. Main Idea vs Detail: Practice quickly scanning paragraphs to identify the topic sentence, separating main themes from supporting details.",
+                "3. Elimination Strategy: When unsure, actively cross out options that contain extreme words ('always', 'never') or information not stated in the passage.",
+                "4. Inference Skills: Work on reading 'between the lines'. Often, the correct answer is a paraphrase of the text, not an exact match.",
+                "5. Time Management: Time yourself during practice to ensure you spend no more than 1.5 minutes per question.",
+                "6. Structural Analysis: Pay attention to transition words (however, furthermore, therefore) to understand the author's flow of logic.",
+                "7. Keyword Tracking: Before reading options, underline key nouns and verbs in the question prompt to anchor your search in the text.",
+                "8. Consistent Exposure: Expose yourself to academic articles (science, history, arts) daily to build familiarity with varied terminology."
+            ];
+
+            if(percentage >= 90) {
+                baseRecs[0] = "1. Advanced Vocabulary: You have a solid grasp of context. Challenge yourself with higher-level GRE/TOEFL vocabulary lists.";
+                baseRecs[4] = "5. Speed Enhancement: Since accuracy is high, try reducing your allotted time per passage to increase processing speed under pressure.";
+            } else if (percentage < 60) {
+                baseRecs[1] = "2. Core Reading Comprehension: Focus heavily on identifying the main idea of each paragraph before trying to answer detail-oriented questions.";
+                baseRecs[7] = "8. Foundational Practice: Review basic grammar structures and read simpler academic texts to build confidence before tackling advanced passages.";
+            }
+            return baseRecs;
+        }
+
+        function submitTest() {
+            // Ensure last activity is checked/saved
+            if (!checkedActivities[currentActivityIndex]) {
+                checkCurrentActivity();
+            } else {
+                saveCurrentAnswers();
+            }
+
+            document.getElementById('activity-container').classList.add('hidden');
+            document.getElementById('progress-container').classList.add('hidden');
+            document.getElementById('results-screen').classList.remove('hidden');
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+
+            // Populate User Data
+            document.getElementById('res-name').innerText = studentName;
+            document.getElementById('res-date').innerText = testDate;
+
+            // Calculate Totals
+            let totalScore = activityScores.reduce((a, b) => a + b, 0);
+            let totalPossible = 50; 
+            let percentage = Math.round((totalScore / totalPossible) * 100);
+
+            document.getElementById('res-score').innerText = totalScore;
+            document.getElementById('res-percent').innerText = percentage;
+
+            let grade = 'F';
+            if (percentage >= 90) grade = 'A';
+            else if (percentage >= 80) grade = 'B';
+            else if (percentage >= 70) grade = 'C';
+            else if (percentage >= 60) grade = 'D';
+            
+            const gradeEl = document.getElementById('res-grade');
+            gradeEl.innerText = grade;
+            if(grade === 'A' || grade === 'B') gradeEl.className = "text-4xl font-bold text-green-600 mt-2";
+            else if(grade === 'C') gradeEl.className = "text-4xl font-bold text-yellow-500 mt-2";
+            else gradeEl.className = "text-4xl font-bold text-red-600 mt-2";
+
+            // Breakdown List
+            const breakdownList = document.getElementById('breakdown-list');
+            breakdownList.innerHTML = '';
+            activitiesData.forEach((act, i) => {
+                const maxScore = act.questions.length;
+                const actScore = activityScores[i];
+                const actPct = Math.round((actScore/maxScore)*100);
+                let colorClass = actPct >= 70 ? 'bg-green-100 text-green-800' : 'bg-red-100 text-red-800';
+                
+                breakdownList.innerHTML += `
+                    <div class="flex justify-between items-center p-3 border-b border-gray-100 last:border-0">
+                        <span class="font-medium text-gray-700">${act.title}</span>
+                        <div class="flex items-center gap-4">
+                            <span class="text-sm font-bold text-gray-600">${actScore}/${maxScore}</span>
+                            <span class="px-2 py-1 rounded text-xs font-bold ${colorClass}">${actPct}%</span>
+                        </div>
+                    </div>
+                `;
+            });
+
+            // Recommendations
+            const recs = getRecommendations(percentage);
+            const recList = document.getElementById('recommendations-list');
+            recList.innerHTML = '';
+            recs.forEach(rec => {
+                recList.innerHTML += `
+                    <div class="bg-white p-4 rounded-lg shadow-sm border border-indigo-100">
+                        <p class="text-sm text-gray-700 font-medium">${rec}</p>
+                    </div>
+                `;
+            });
+
+            // Render Chart
+            renderChart();
+        }
+
+        function renderChart() {
+            const ctx = document.getElementById('resultsChart').getContext('2d');
+            
+            // Calculate percentages per activity
+            const percentages = activitiesData.map((act, i) => {
+                return Math.round((activityScores[i] / act.questions.length) * 100);
+            });
+
+            new Chart(ctx, {
+                type: 'bar',
+                data: {
+                    labels: ['Act 1', 'Act 2', 'Act 3', 'Act 4', 'Act 5'],
+                    datasets: [{
+                        label: 'Score Percentage (%)',
+                        data: percentages,
+                        backgroundColor: [
+                            'rgba(14, 165, 233, 0.7)',
+                            'rgba(99, 102, 241, 0.7)',
+                            'rgba(16, 185, 129, 0.7)',
+                            'rgba(245, 158, 11, 0.7)',
+                            'rgba(236, 72, 153, 0.7)'
+                        ],
+                        borderColor: [
+                            'rgb(14, 165, 233)',
+                            'rgb(99, 102, 241)',
+                            'rgb(16, 185, 129)',
+                            'rgb(245, 158, 11)',
+                            'rgb(236, 72, 153)'
+                        ],
+                        borderWidth: 1,
+                        borderRadius: 4
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    scales: {
+                        y: {
+                            beginAtZero: true,
+                            max: 100,
+                            grid: { color: 'rgba(0,0,0,0.05)' }
+                        },
+                        x: {
+                            grid: { display: false }
+                        }
+                    },
+                    plugins: {
+                        legend: { display: false }
+                    }
+                }
+            });
+        }
+    </script>
+</body>
+</html>
